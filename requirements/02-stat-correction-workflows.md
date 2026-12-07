@@ -9,10 +9,10 @@ Actors: Sportradar feed, the automatic processor, Admin, Super Admin, and the or
 ```mermaid
 flowchart TD
   recv[WF-SC-01 Receive] --> valid[WF-SC-01 Validate player and event]
-  valid -->|identified| class[WF-SC-02 Classify]
+  valid -->|identified| classify[WF-SC-02 Classify]
   valid -->|not identified| pending[Stay Pending]
-  class -->|identical replay| hist[WF-SC-07 History only]
-  class -->|new or revised| cut[WF-SC-03 Cutoff]
+  classify -->|identical replay| hist[WF-SC-07 History only]
+  classify -->|new or revised| cut[WF-SC-03 Cutoff]
   cut -->|before Tuesday 12:00 PM ET| pre[WF-SC-04 Full fantasy apply]
   cut -->|at or after cutoff| post[WF-SC-05 NFL record only]
   pre --> audit[WF-SC-07 System audit]
